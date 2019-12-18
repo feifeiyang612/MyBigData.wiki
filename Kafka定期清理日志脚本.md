@@ -19,7 +19,9 @@ ls -t $logDir/state-change.log* | tail -n +$[$COUNT+1] | xargs rm -f
 ls -t $logDir/log-cleaner.log* | tail -n +$[$COUNT+1] | xargs rm –f
 ````
 ## 赋予脚本执行权限：
-```shell [root@log1 kafka_2.11-0.9.0.1]# chmod +x clean_kafkalog.sh ```
+```shell 
+[root@log1 kafka_2.11-0.9.0.1]# chmod +x clean_kafkalog.sh 
+```
 ## 每个Kafka集群节点配置周期性任务，每个星期日的0点0分执行：
 ```shell
 [root@log1 logs]# crontab -e
