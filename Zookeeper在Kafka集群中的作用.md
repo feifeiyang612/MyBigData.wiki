@@ -1,0 +1,3 @@
+Zookeeper是一个开放源码的、高性能的协调服务。\
+Kafka集群通过Zookeeper管理集群配置、选举Kafka中的leader，以及在Consumer Group变化时进行rebalance。 \
+Zookeeper服务可以记录Kafka中消息的offset偏移量，因此如果节点在任何情况下都失败了，它都可以从之前提交的偏移量中获取offeet偏移量。
