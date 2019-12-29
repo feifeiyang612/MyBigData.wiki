@@ -40,3 +40,4 @@ from table_1 insert overwrite table table_2 select id,name,hobby;
 
 ### Hive自定义函数UDF
 参考博文：[https://www.cnblogs.com/swordfall/p/11167486.html](https://www.cnblogs.com/swordfall/p/11167486.html)
+实现过程参考：[https://blog.csdn.net/zmywei_20160707/article/details/81698542](https://blog.csdn.net/zmywei_20160707/article/details/81698542)
