@@ -39,5 +39,5 @@ from table_1 insert overwrite table table_2 select id,name,hobby;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;分桶表会将指定列的值进行哈希散列，并对bucket（桶数量）取余，然后存储到对应的bucket（桶）中。
 
 ### Hive自定义函数UDF
-参考博文：[https://www.cnblogs.com/swordfall/p/11167486.html](https://www.cnblogs.com/swordfall/p/11167486.html)
+参考博文：[https://www.cnblogs.com/swordfall/p/11167486.html](https://www.cnblogs.com/swordfall/p/11167486.html) \
 实现过程参考：[https://blog.csdn.net/zmywei_20160707/article/details/81698542](https://blog.csdn.net/zmywei_20160707/article/details/81698542)
