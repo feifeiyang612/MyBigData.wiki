@@ -37,3 +37,6 @@ from table_1 insert overwrite table table_2 select id,name,hobby;
 ### Hive分桶表
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;分区提供了一个隔离数据和优化查询的可行方案，但是并非所有的数据集都可以形成合理的分区，分区的数量也不是越多越好，过多的分区条件可能会导致很多分区上没有数据。同时Hive会限制动态分区可以创建的最大分区数，用来避免过多分区文件对文件系统产生负担。鉴于以上原因，Hive还提供了一种更加细粒度的数据拆分方案：分桶表(bucket Table)。\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;分桶表会将指定列的值进行哈希散列，并对bucket（桶数量）取余，然后存储到对应的bucket（桶）中。
+
+### Hive自定义函数UDF
+参考博文：[https://www.cnblogs.com/swordfall/p/11167486.html](https://www.cnblogs.com/swordfall/p/11167486.html)
