@@ -41,3 +41,16 @@ from table_1 insert overwrite table table_2 select id,name,hobby;
 ### Hive自定义函数UDF
 参考博文：[https://www.cnblogs.com/swordfall/p/11167486.html](https://www.cnblogs.com/swordfall/p/11167486.html) \
 实现过程参考：[https://blog.csdn.net/zmywei_20160707/article/details/81698542](https://blog.csdn.net/zmywei_20160707/article/details/81698542)
+Hive中有3种UDF：
+
+* UDF：操作单个数据行，产生单个数据行；
+* UDAF：操作多个数据行，产生一个数据行；
+* UDTF：操作一个数据行，产生多个数据行一个表作为输出；
+
+#### 用户构建的UDF使用过程如下：
+
+1. 继承UDF或者UDAF或者UDTF，实现特定的方法；
+2. 将写好的类打包为jar，如LowerUDF.jar；
+3. 进入到Hive shell环境中，输入命令add jar /home/hadoop/LowerUDF.jar注册该jar文件；或者把LowerUDF.jar上传到hdfs，hadoop fs -put LowerUDF.jar /home/hadoop/LowerUDF.jar，再输入命令add jar hdfs://hadoop01:8020/user/home/LowerUDF.jar；
+4. 为该类起一个别名，create temporary function lower_udf as 'UDF.lowerUDF'；注意，这里UDF只是为这个Hive会话临时定义的；
+5. 在select中使用lower_udf()；
