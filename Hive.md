@@ -67,3 +67,13 @@ Hive中有3种UDF：
 3. 进入到Hive shell环境中，输入命令add jar /home/hadoop/LowerUDF.jar注册该jar文件；或者把LowerUDF.jar上传到hdfs，hadoop fs -put LowerUDF.jar /home/hadoop/LowerUDF.jar，再输入命令add jar hdfs://hadoop01:8020/user/home/LowerUDF.jar；
 4. 为该类起一个别名，create temporary function lower_udf as 'UDF.lowerUDF'；注意，这里UDF只是为这个Hive会话临时定义的；
 5. 在select中使用lower_udf()；
+
+#### Hive脚本运行方式：
+````shell 
+hive -e "hive sql"
+hive -e "hive sql">aaa
+hive -S -e "">aaa   # -S 代表静默模式，查询结果不显示只会追加到文件
+hive -f file     # 指定运行含有sql的文件，运行结束不会进入hive cli
+hive -i /home/my/hive-init.sql   # 指定运行含有sql的文件，运行结束会进入hive cli
+hive> source file (在hive cli中运行)
+````
