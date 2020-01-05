@@ -32,7 +32,8 @@ LOAD DATA LOCAL INPATH '/path/to/local/files' OVERWRITE  INTO TABLE test;
 有LOCAL表示从本地文件系统加载（文件会被拷贝到HDFS中）\
 无LOCAL表示从HDFS中加载数据（注意：文件直接被移动！！！而不是拷贝！！！ 并且。。文件名都不带改的。。）\
 OVERWRITE  表示是否覆盖表中数据（或指定分区的数据）（没有OVERWRITE  会直接APPEND，而不会滤重!）\
-此外，如果加载同样文件名的文件，会被自动重命名：
+此外，如果加载同样文件名的文件，会被自动重命名。
+
 **_Hive之explode函数_**
 hive explode函数可以将一个array或者map展开，其中explode(array)使得结果中将array列表里的每个元素生成一行；explode(map)使得结果中将map里的每一对元素作为一行，key为一列，value为一列。
 
