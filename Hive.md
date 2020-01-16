@@ -77,3 +77,12 @@ hive -f file     # 指定运行含有sql的文件，运行结束不会进入hive
 hive -i /home/my/hive-init.sql   # 指定运行含有sql的文件，运行结束会进入hive cli
 hive> source file (在hive cli中运行)
 ````
+#### Hive的Beelinee的使用
+在需要被连接的节点上开启 hiveserver2
+````shell 
+nohup hiveserver2 &
+````
+在另一台机器节点上远程连接hive
+````shell 
+beeline -u jdbc:hive2://server1:10000/default -n root -p hive
+````
